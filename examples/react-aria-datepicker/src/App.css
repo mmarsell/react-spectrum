@@ -1,0 +1,262 @@
+.react-aria-DatePicker {
+  color: var(--text-color);
+  margin-bottom: 2rem;
+
+  .react-aria-Label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--label-color);
+  }
+
+  .react-aria-Group {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+  }
+
+  .react-aria-Button {
+    background: var(--highlight-background);
+    color: var(--highlight-foreground);
+    border: 2px solid var(--field-background);
+    forced-color-adjust: none;
+    border-radius: 4px;
+    border: none;
+    margin-left: -1.929rem;
+    width: 1.429rem;
+    height: 1.429rem;
+    padding: 0;
+    font-size: 0.857rem;
+    box-sizing: content-box;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      background: var(--highlight-background-hover);
+    }
+
+    &[data-pressed] {
+      box-shadow: none;
+      background: var(--highlight-background-pressed);
+    }
+
+    &[data-focus-visible] {
+      outline: 2px solid var(--focus-ring-color);
+      outline-offset: 2px;
+    }
+  }
+
+  .clear-button {
+    background: transparent;
+    color: var(--text-color-secondary);
+    border: none;
+    border-radius: 4px;
+    margin-left: 0.25rem;
+    margin-right: -1.5rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1.125rem;
+    line-height: 1;
+
+    &:hover {
+      background: var(--button-hover-background);
+      color: var(--text-color);
+    }
+
+    &[data-pressed] {
+      background: var(--button-pressed-background);
+      box-shadow: none;
+    }
+
+    &[data-focus-visible] {
+      outline: 2px solid var(--focus-ring-color);
+      outline-offset: 2px;
+    }
+  }
+
+  .react-aria-DateInput {
+    padding: 4px 2.5rem 4px 8px;
+    background: var(--field-background);
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    min-width: 200px;
+
+    &[data-focus-within] {
+      border-color: var(--focus-ring-color);
+      outline: 2px solid var(--focus-ring-color);
+      outline-offset: 0;
+    }
+  }
+
+  .react-aria-DateSegment {
+    padding: 2px 4px;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    color: var(--text-color);
+    border-radius: 4px;
+
+    &[data-type='literal'] {
+      padding: 0 2px;
+    }
+
+    &[data-placeholder] {
+      color: var(--text-color-disabled);
+      font-style: italic;
+    }
+
+    &:focus {
+      background: var(--highlight-background);
+      color: var(--highlight-foreground);
+      outline: none;
+    }
+  }
+}
+
+.react-aria-Popover[data-trigger='DatePicker'] {
+  max-width: unset;
+  background: var(--overlay-background);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+
+  &[data-entering] {
+    animation: slide-up 200ms;
+  }
+
+  &[data-exiting] {
+    animation: slide-down 200ms;
+  }
+}
+
+.react-aria-Dialog {
+  outline: none;
+}
+
+.react-aria-Calendar {
+  width: fit-content;
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+
+    .react-aria-Heading {
+      flex: 1;
+      text-align: center;
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .react-aria-Button {
+      width: 2rem;
+      height: 2rem;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-color);
+      border-radius: 4px;
+      margin: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        background: var(--highlight-background-hover);
+      }
+
+      &[data-focus-visible] {
+        outline: 2px solid var(--focus-ring-color);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  .react-aria-CalendarGrid {
+    border-spacing: 2px;
+
+    .react-aria-CalendarGridHeader {
+      .react-aria-CalendarHeaderCell {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-color-secondary);
+        padding: 0.5rem;
+        text-align: center;
+      }
+    }
+
+    .react-aria-CalendarGridBody {
+      .react-aria-CalendarCell {
+        width: 2.5rem;
+        height: 2.5rem;
+        text-align: center;
+        cursor: pointer;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        outline: none;
+        border: 2px solid transparent;
+
+        &[data-outside-month] {
+          color: var(--text-color-disabled);
+        }
+
+        &[data-disabled] {
+          color: var(--text-color-disabled);
+          cursor: not-allowed;
+        }
+
+        &[data-hovered]:not([data-disabled]) {
+          background: var(--highlight-background-hover);
+        }
+
+        &[data-pressed]:not([data-disabled]) {
+          background: var(--highlight-background-pressed);
+        }
+
+        &[data-selected] {
+          background: var(--highlight-background);
+          color: var(--highlight-foreground);
+        }
+
+        &[data-focus-visible] {
+          border-color: var(--focus-ring-color);
+        }
+      }
+    }
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
